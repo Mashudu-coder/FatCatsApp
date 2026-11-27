@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+dist/
+bin/
+obj/
+.vs/
+.env
+.env.*
+appsettings.Development.json
+*.log
+*.user
