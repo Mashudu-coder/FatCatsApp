@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using RedSkippaApis.Models.Enitities;
 
 namespace RedSkippaApis.Data
 {
@@ -9,7 +10,9 @@ namespace RedSkippaApis.Data
             
         }
 
-
+        DbSet<User> Users { get; set; }
+        DbSet<Member> Members { get; set; }
+        DbSet<MemberShip> MembersShip { get; set; }
         //Add you class to map to tables to Database
     }
 }

@@ -1,6 +1,8 @@
 
 using Microsoft.EntityFrameworkCore;
 using RedSkippaApis.Data;
+using RedSkippaApis.Interfaces;
+using RedSkippaApis.Services;
 
 namespace RedSkippaApis
 {
@@ -16,8 +18,11 @@ namespace RedSkippaApis
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            builder.Services.AddDbContext<RedSkippaContext>(options => options.UseSqlServer(
+            builder.Services.AddDbContext<RedSkippaContext>(Options => Options.UseSqlServer(
                 builder.Configuration.GetConnectionString("DbConn")));
+
+            //Interface Builder services
+            builder.Services.AddScoped<IAuthService, AuthService>();
            
 
             var app = builder.Build();

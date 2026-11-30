@@ -3,9 +3,9 @@
     public class User
     {
         public Guid Id { get; set; }
-        public string Name { get; set; }
-        public string Surname {  get; set; }
-        public string Email { get; set; }
-        public string password {  get; set; }
+        public required string Name { get; set; }
+        public required string Surname {  get; set; }
+        public required string Email { get; set; }
+        public required string password {  get; set; }
     }
 }
