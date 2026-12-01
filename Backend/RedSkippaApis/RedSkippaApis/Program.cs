@@ -1,8 +1,11 @@
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using RedSkippaApis.Data;
 using RedSkippaApis.Interfaces;
 using RedSkippaApis.Services;
+using System.Text;
 
 namespace RedSkippaApis
 {
@@ -23,7 +26,25 @@ namespace RedSkippaApis
 
             //Interface Builder services
             builder.Services.AddScoped<IAuthService, AuthService>();
-           
+            builder.Services.AddScoped<IJwtService, JwtService>();
+
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+
+           .AddJwtBearer(options =>{options.TokenValidationParameters = new TokenValidationParameters{
+
+              ValidateIssuer = true,
+              ValidateAudience = true,
+              ValidateLifetime = true,
+              ValidateIssuerSigningKey = true,
+              ValidIssuer = builder.Configuration["JwtToken:Issuer"],
+              ValidAudience = builder.Configuration["JwtToken:Audience"],
+              IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JwtToken:Key"]!))
+                };
+
+           });
+
+            builder.Services.AddAuthorization();
+
 
             var app = builder.Build();
 
