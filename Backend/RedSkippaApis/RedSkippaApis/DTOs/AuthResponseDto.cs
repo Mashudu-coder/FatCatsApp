@@ -1,6 +1,6 @@
 ﻿namespace RedSkippaApis.DTOs
 {
-    public class ResponseDto
+    public class AuthResponseDto
     {
         public Guid Id { get; set; }
         public string email {  get; set; }
