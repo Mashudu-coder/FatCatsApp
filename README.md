@@ -97,12 +97,12 @@ RedSkippaApi/
 
 | Capability | Member | Admin | Super Admin |
 | --- | :---: | :---: | :---: |
-| View events and own profile | ✅ | ✅ | ✅ |
-| Submit race results with evidence | ✅ | ✅ | ✅ |
-| Create and manage events | ❌ | ✅ | ✅ |
-| Review membership applications | ❌ | ✅ | ✅ |
-| Approve or reject race results | ❌ | ✅ | ✅ |
-| Manage admin accounts | ❌ | ❌ | ✅ |
+| View events and own profile | Y | Y | Y |
+| Submit race results with evidence | Y | Y | Y |
+| Create and manage events | N | Y | Y |
+| Review membership applications | N | Y | Y |
+| Approve or reject race results | N | Y | Y |
+| Manage admin accounts | N | N | Y |
 
 <!-- Adjust this table to match what you have actually implemented. -->
 
