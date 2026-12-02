@@ -145,8 +145,8 @@ Full interactive documentation is available through Swagger at `/swagger` when t
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Mashudu-coder/<repo-name>.git
-cd <repo-name>
+https://github.com/Mashudu-coder/FatCatsApp.git
+cd <FatCatsApp>
 
 # 2. Restore dependencies
 dotnet restore
